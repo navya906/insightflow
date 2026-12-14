@@ -151,7 +151,9 @@ Python ≥3.12, `uv` with lock file, FastAPI, Pydantic v2, LangGraph + Postgres 
 
 ## Verify against current docs before use (week 0)
 
-These were checked only against search summaries, not tested:
+Results are in README "Verified on 2026-12-14". Key coding facts: DuckDB `allowed_paths` must be `SET` after connect (not via `connect(config=)`), then `enable_external_access=false`, then `lock_configuration=true`; timeout = `con.interrupt()` from a timer thread → `duckdb.InterruptException`. An interrupted LangGraph node re-runs from its start.
+
+Original list:
 - LangGraph `interrupt` needs a checkpointer + `thread_id`; resume with `Command` carrying the answer.
 - Postgres checkpointer package name, table setup step, async variant for FastAPI.
 - Interrupt behaviour with parallel branches (design avoids it: pause only in Supervisor).
@@ -161,14 +163,13 @@ These were checked only against search summaries, not tested:
 
 ## Open questions (week 0)
 
-- [ ] Which 2–3 model tiers, and their free-tier limits
-- [ ] Which 3 public datasets
-- [ ] Hosting limits: memory, disk, request time
-- [ ] Embedding model: small local model or an embedding API
+All answered; see README "Week 0 decisions": Gemini (Fast, Mid) + OpenRouter (Strong); Superstore, IBM HR Attrition, bank transactions; Render free + Supabase free; `gemini-embedding-001` at 768 dims in pgvector.
 
 ## Status
 
-Week 0. No code yet. Update this line as gates pass.
+G0 passed (2026-12-14). Week 1 code done and working in local Docker; first deploy waits on Supabase + Render accounts. Update this line as gates pass.
+
+Dev notes: on Windows, psycopg async needs a SelectorEventLoop (handled in `migrations/env.py` and `tests/conftest.py`). Set `UV_LINK_MODE=copy` to silence uv hardlink warnings.
 
 ## Model routing
 The main session plans, decides and reviews.
