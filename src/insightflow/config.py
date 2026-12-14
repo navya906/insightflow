@@ -13,6 +13,13 @@ class Settings(BaseSettings):
     max_cols: int = 200
     dataset_ttl_hours: int = 24
     cors_origin: str = "http://localhost:5173"
+    gemini_api_key: str = ""
+    openrouter_api_key: str = ""
+    model_fast: str = "gemini:gemini-3.1-flash-lite"
+    model_mid: str = "gemini:gemini-3.6-flash"
+    model_strong: str = "openrouter:z-ai/glm-5.3:free"
+    llm_cache_dir: str = ""  # empty = cache off; eval/dev set it
+    llm_timeout_s: float = 20.0
 
 
 settings = Settings()
