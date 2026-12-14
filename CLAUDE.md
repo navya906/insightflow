@@ -167,7 +167,9 @@ All answered; see README "Week 0 decisions": Gemini (Fast, Mid) + OpenRouter (St
 
 ## Status
 
-G0 passed (2026-12-14). Week 1 code done and working in local Docker; first deploy waits on Supabase + Render accounts. Update this line as gates pass.
+Current state lives in [progress.md](progress.md), not here.
+- At the start of every session, read `progress.md` before planning any work.
+- After finishing a piece of work (a week's item, a gate, a merge), update `progress.md`: gate and week status, Done, Open, Next, and the "Last updated" date.
 
 Dev notes: on Windows, psycopg async needs a SelectorEventLoop (handled in `migrations/env.py` and `tests/conftest.py`). Set `UV_LINK_MODE=copy` to silence uv hardlink warnings.
 
